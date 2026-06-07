@@ -40,7 +40,7 @@ func TestConccurentBookiing_ExactlyOneWins(t *testing.T) {
 				SeatID:  "A1",
 				UserID:  uuid.New().String()}
 
-			if err := svc.Book(booking); err != nil {
+			if _, err := svc.Book(booking); err != nil {
 				slog.Error("Failed to book", "Err", err)
 				failures.Add(1)
 			} else {

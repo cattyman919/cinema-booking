@@ -12,7 +12,7 @@ type movieResponse struct {
 	SeatsPerRow int    `json:"seats_per_row"`
 }
 
-func GetMovies() gin.HandlerFunc {
+func (h *handler) GetMovies() gin.HandlerFunc {
 	movies := []movieResponse{
 		{ID: "inception", Title: "Inception", Rows: 5, SeatsPerRow: 8},
 		{ID: "dune", Title: "Dune: Part Two", Rows: 4, SeatsPerRow: 6},

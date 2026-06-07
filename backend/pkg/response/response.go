@@ -97,10 +97,10 @@ func UnprocessableEntity(c *gin.Context, code, message string) {
 }
 
 // InternalServerError sends a 500 response. The raw error is not exposed.
-func InternalServerError(c *gin.Context) {
+func InternalServerError(c *gin.Context, msg string) {
 	c.JSON(http.StatusInternalServerError, Envelope{
 		Success: false,
-		Error:   &APIError{Code: "INTERNAL_ERROR", Message: "an unexpected error occurred"},
+		Error:   &APIError{Code: "INTERNAL_ERROR", Message: msg},
 	})
 }
 

@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/cattyman919/cinema-booking/internal/adapters/redis"
+	"github.com/cattyman919/cinema-booking/internal/booking"
 	"github.com/cattyman919/cinema-booking/internal/handler"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -18,6 +20,13 @@ const (
 )
 
 func main() {
+
+	store := booking.NewRedisStore(redis.NewClient("localhost:6379"))
+	bookSvc, err := booking.NewService(store)
+	if err != nil {
+		log.Fatalln(err)
+	}
+
 	r := gin.Default()
 
 	config := cors.DefaultConfig()
@@ -28,8 +37,19 @@ func main() {
 
 	r.Use(cors.New(config))
 
-	r.GET("/movies", handler.GetMovies())
 	r.StaticFile("/", "./static/index.html")
+
+	h := handler.NewHandler(bookSvc)
+
+	movieGroup := r.Group("/movies")
+	{
+		movieGroup.GET("", h.GetMovies())
+		movieGroup.GET(":movieID/seats", h.GetSeats())
+		movieGroup.POST(":movieID/seats/:seatID/hold", h.PostHoldSeat())
+	}
+
+	r.PUT("/sessions/:sessionID/confirm", h.PutConfirmSeat())
+	r.DELETE("/sessions/:sessionID", h.DeleteReleaseSeat())
 
 	server := &http.Server{
 		Addr:         ":8080",

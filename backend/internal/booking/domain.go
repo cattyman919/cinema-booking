@@ -5,6 +5,7 @@ import "time"
 type BookingStatus string
 
 const (
+	BookStatusEmpty     BookingStatus = "empty"
 	BookStatusHeld      BookingStatus = "held"
 	BookStatusConfirmed BookingStatus = "confirmed"
 )
@@ -16,9 +17,4 @@ type Booking struct {
 	UserID    string
 	Status    BookingStatus
 	ExpiresAt time.Time
-}
-
-type BookingStore interface {
-	Book(b Booking) error
-	ListBookings(movieID string) []Booking
 }
