@@ -1,18 +1,20 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+"use client"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Movie } from "./types"
 import Image from "next/image"
 import { Separator } from "@/components/ui/separator"
+import { useRouter } from "next/navigation"
 
 const MovieCard = ({ movie }: { movie: Movie }) => {
+  const router = useRouter()
+  const handleOnClick = () => {
+    router.push(`/movies/${movie.id}`)
+  }
   return (
-    <Card className="relative flex h-[400px] flex-col gap-0 border py-0 pb-2 transition-colors duration-300 hover:border-blue-300">
+    <Card
+      onClick={handleOnClick}
+      className="relative flex h-[400px] cursor-pointer flex-col gap-0 border py-0 pb-2 transition-colors duration-300 hover:border-blue-300"
+    >
       <div className="relative h-[400px]">
         {movie.imageAsset && (
           <Image

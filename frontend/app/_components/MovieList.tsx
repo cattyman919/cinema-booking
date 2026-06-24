@@ -4,7 +4,7 @@ import MovieCard from "./MovieCard"
 const MovieList = () => {
   return (
     <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-      {movieList.map((movie) => (
+      {Object.values(movieList).map((movie) => (
         <MovieCard key={movie.title} movie={movie} />
       ))}
     </div>
